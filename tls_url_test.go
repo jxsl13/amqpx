@@ -16,23 +16,23 @@ func TestNewTLSURL(t *testing.T) {
 		{
 			name: "default vhost", host: "rabbit.example", port: 5671,
 			user: "guest", pass: "guest",
-			wantURL: "amqps://guest:guest@rabbit.example:5671/", wantVhost: "/",
+			wantURL: "amqps://guest:guest@rabbit.example:5671/%2F", wantVhost: "/",
 		},
 		{
 			name: "empty vhost", host: "rabbit.example", port: 15671,
 			user: "guest", pass: "guest", vhosts: []string{""},
-			wantURL: "amqps://guest:guest@rabbit.example:15671/", wantVhost: "/",
+			wantURL: "amqps://guest:guest@rabbit.example:15671/%2F", wantVhost: "/",
 		},
 		{
 			name: "explicit default vhost", host: "rabbit.example", port: 5671,
 			user: "guest", pass: "guest", vhosts: []string{"/"},
-			wantURL: "amqps://guest:guest@rabbit.example:5671/", wantVhost: "/",
+			wantURL: "amqps://guest:guest@rabbit.example:5671/%2F", wantVhost: "/",
 		},
 		{
 			name: "escaped credentials and vhost", host: "::1", port: 15671,
 			user: "ops:@", pass: "p@ss/?# %", vhosts: []string{"/sales/eu?#%", "ignored"},
-			wantURL:   "amqps://ops%3A%40:p%40ss%2F%3F%23%20%25@[::1]:15671/sales%2Feu%3F%23%25",
-			wantVhost: "sales/eu?#%",
+			wantURL:   "amqps://ops%3A%40:p%40ss%2F%3F%23%20%25@[::1]:15671/%2Fsales%2Feu%3F%23%25",
+			wantVhost: "/sales/eu?#%",
 		},
 		{
 			name: "bracketed IPv6", host: "[::1]", port: 5671,
