@@ -1,6 +1,6 @@
 module github.com/jxsl13/amqpx
 
-go 1.27.0
+go 1.27.4
 
 require (
 	github.com/Shopify/toxiproxy/v2 v2.13.0
