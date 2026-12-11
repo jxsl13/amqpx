@@ -24,7 +24,7 @@ This library is highly inspired by `https://github.com/houseofcat/turbocookedrab
 
 ## Requirements
 
-- Go 1.26.11 or higher
+- Go 1.27.5 or higher
 - RabbitMQ 4.0 or higher for batch processing ordering guarantees ([Quorum Queues - Repeated Redeliveries](https://www.rabbitmq.com/docs/quorum-queues#repeated-requeues))
 
 ## Getting started
